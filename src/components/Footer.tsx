@@ -1,28 +1,29 @@
 "use client";
 
-import { Github, Linkedin, Package, Code2 } from 'lucide-react';
+import { Github, Linkedin, Globe, Code2 } from 'lucide-react';
+import { profile } from '@/lib/portfolio';
 
 const Footer = () => {
     const currentYear = new Date().getFullYear();
 
     const socialLinks = [
         {
-            label: "GitHub Profile — shashi089",
-            href: "https://github.com/shashi089",
+            label: `GitHub profile — ${profile.name}`,
+            href: profile.github,
             icon: <Github className="w-4 h-4" aria-hidden="true" />,
             text: "GitHub",
         },
         {
-            label: "LinkedIn Profile — Shashidhar Naik",
-            href: "https://www.linkedin.com/in/shashidhar-naik-aab5b512a/",
+            label: `LinkedIn profile — ${profile.name}`,
+            href: profile.linkedin,
             icon: <Linkedin className="w-4 h-4" aria-hidden="true" />,
             text: "LinkedIn",
         },
         {
-            label: "NPM Packages by Shashidhar Naik",
-            href: "https://www.npmjs.com/~shashidharlbs",
-            icon: <Package className="w-4 h-4" aria-hidden="true" />,
-            text: "NPM",
+            label: `Website — ${profile.name}`,
+            href: profile.website,
+            icon: <Globe className="w-4 h-4" aria-hidden="true" />,
+            text: "Website",
         },
     ];
 
@@ -39,7 +40,7 @@ const Footer = () => {
                     <div className="flex items-center gap-2">
                         <Code2 className="text-violet-500 w-5 h-5" aria-hidden="true" />
                         <span className="font-bold text-slate-300">
-                            Shashidhar<span className="text-violet-500">.</span>
+                            {profile.shortName}<span className="text-violet-500">.</span>
                         </span>
                     </div>
 
@@ -65,9 +66,9 @@ const Footer = () => {
 
                     {/* Copyright */}
                     <p className="text-slate-600 text-sm">
-                        <span aria-label={`Copyright ${currentYear} Shashidhar Naik`}>
+                        <span aria-label={`Copyright ${currentYear} ${profile.name}`}>
                             &copy; {currentYear}{" "}
-                            <span className="text-slate-500 font-medium">Shashidhar Naik</span>
+                            <span className="text-slate-500 font-medium">{profile.name}</span>
                             . All rights reserved.
                         </span>
                     </p>
@@ -75,8 +76,8 @@ const Footer = () => {
 
                 {/* SEO: Hidden but accessible description for crawlers */}
                 <p className="sr-only">
-                    Shashidhar Naik is a Full Stack Developer based in Bangalore, India.
-                    Specializing in React, Next.js, Node.js, TypeScript, and enterprise web application development.
+                    {profile.name} is a {profile.role} based in Hà Nội, Vietnam.
+                    Specializing in React.js, Next.js, TypeScript, and modern frontend development.
                 </p>
             </div>
         </footer>

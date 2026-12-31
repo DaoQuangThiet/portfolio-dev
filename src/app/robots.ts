@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { SITE_URL } from '@/lib/portfolio'
 
 export const dynamic = 'force-static';
 
@@ -9,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
             allow: '/',
             disallow: ['/_next/', '/api/'],
         },
-        sitemap: 'https://shashidhar-portfolio.netlify.app/sitemap.xml',
+        sitemap: `${SITE_URL}/sitemap.xml`,
     }
 }

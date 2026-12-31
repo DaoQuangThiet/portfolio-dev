@@ -2,32 +2,9 @@
 
 import { motion } from 'framer-motion';
 import { GraduationCap, Calendar, Award } from 'lucide-react';
+import { education } from '@/lib/portfolio';
 
 const Education = () => {
-    const education = [
-        {
-            degree: "B.E. (Electronics and Communication Engineering)",
-            school: "BLDEA’s College of Engineering and Technology, Bijapur",
-            year: "2017",
-            score: "",
-            details: "Specialized in Electronics and Communication."
-        },
-        {
-            degree: "PUC (Higher Secondary Education)",
-            school: "SNJPNM’S PU Science College, Nidasoshi",
-            year: "2013",
-            score: "",
-            details: "Focus on Science curriculum."
-        },
-        {
-            degree: "SSLC (Secondary Education)",
-            school: "Rani Channamma High School, Hukkeri",
-            year: "2011",
-            score: "",
-            details: "High academic performance."
-        }
-    ];
-
     return (
         <section id="education" aria-label="Academic Background" className="py-20 bg-slate-900/30">
             <div className="container mx-auto px-4 md:px-8">

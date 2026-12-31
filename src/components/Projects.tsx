@@ -3,96 +3,10 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Tag, X } from 'lucide-react';
-
-interface Project {
-    title: string;
-    role: string;
-    desc: string;
-    fullDesc?: string[];
-    tags: string[];
-    links?: { label: string; url: string; icon?: React.ReactNode }[];
-}
+import { projects, type Project } from '@/lib/portfolio';
 
 const Projects = () => {
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-
-    const projects: Project[] = [
-        {
-            title: "Warehouse Management System (WMS)",
-            role: "Frontend Lead",
-            desc: "Enterprise IIoT solution for managing inventory, storage, and quality inspection.",
-            fullDesc: [
-                "Led frontend delivery for Inventory, Storage IN/OUT, Quality Inspection, and BOM modules.",
-                "Implemented QR-based tracking and CSV bulk upload workflows.",
-                "Built real-time dashboards for multi-warehouse inventory visibility.",
-                "Coordinated with business teams and developers for optimal feature delivery.",
-                "Integrate frontend modules with backend REST APIs."
-            ],
-            tags: ["React", "Material UI", "IIoT", "Enterprise"]
-        },
-        {
-            title: "Stock Automation Platform",
-            role: "Full Stack Developer",
-            desc: "Automated trading value-added system with real-time buy/sell execution.",
-            fullDesc: [
-                "Developed automated stock trading workflows integrated with broker APIs.",
-                "Implemented real-time buy/sell automation and Cron-based background jobs.",
-                "Built and integrated frontend components with backend REST APIs."
-            ],
-            tags: ["MERN Stack", "Cron Jobs", "Real-time"]
-        },
-        {
-            title: "IIoT Monitoring Dashboard",
-            role: "MEVN Stack Developer",
-            desc: "Data visualization platform for machine health and production metrics.",
-            fullDesc: [
-                "Developed data visualization dashboard to monitor machine health, performance trends, and production metrics.",
-                "Enabled real-time insights for management and engineers to support informed decision-making.",
-                "Implemented User Management with role-based access control (RBAC).",
-                "Developed Shift Management and Production Planning modules."
-            ],
-            tags: ["Vue.js", "Node.js", "Charts", "Analytics"]
-        },
-        {
-            title: "QR Layout Designer & Libraries",
-            role: "Open Source Contributor",
-            desc: "A suite of tools for designing and printing QR labels.",
-            fullDesc: [
-                "Developed `qrlayout-core`: A core logic library for QR layout generation.",
-                "Developed `qrlayout-ui`: A UI component library for the designer.",
-                "Built a comprehensive demo application to showcase the libraries."
-            ],
-            tags: ["Open Source", "NPM", "React", "TypeScript"],
-            links: [
-                { label: "qrlayout-core", url: "https://www.npmjs.com/package/qrlayout-core" },
-                { label: "qrlayout-ui", url: "https://www.npmjs.com/package/qrlayout-ui" },
-                { label: "Demo App", url: "https://qr-layout-designer.netlify.app/" }
-            ]
-        },
-        {
-            title: "E-Commerce Application",
-            role: "Frontend Developer",
-            desc: "Responsive e-commerce platform with product catalog and shopping cart.",
-            fullDesc: [
-                "Built responsive UI using Bootstrap and custom CSS.",
-                "Implemented product filtering, search, and cart functionality.",
-                "Optimized for performance and mobile devices."
-            ],
-            tags: ["React.js", "Bootstrap", "JavaScript"]
-        },
-        {
-            title: "HR Management System (HRMS)",
-            role: "Full Stack Developer",
-            desc: "Comprehensive HR solution for employee management and payroll.",
-            fullDesc: [
-                "Developed comprehensive employee management modules.",
-                "Built backend for payroll processing and attendance tracking.",
-                "Implemented secure authentication and role-based access."
-            ],
-            tags: ["React.js", "Bootstrap", "Node.js", "Express", "MongoDB"]
-        },
-
-    ];
 
     return (
         <section id="projects" aria-label="Featured Software Projects" className="py-20 bg-slate-900/30">
@@ -105,7 +19,7 @@ const Projects = () => {
                 >
                     <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Projects</h2>
                     <p className="text-slate-400 max-w-2xl">
-                        A selection of complex enterprise applications and systems I've engineered.
+                        A selection of web products I&apos;ve helped build.
                     </p>
                 </motion.div>
 
@@ -177,12 +91,15 @@ const Projects = () => {
                                 </button>
 
                                 <h3 className="text-2xl font-bold text-white mb-2">{selectedProject.title}</h3>
-                                <p className="text-violet-400 font-medium mb-6">{selectedProject.role}</p>
+                                <p className="text-violet-400 font-medium">{selectedProject.role}</p>
+                                <p className="text-sm text-slate-500 mb-6">
+                                    {selectedProject.period} · {selectedProject.teamSize === 1 ? 'Solo project' : `Team of ${selectedProject.teamSize}`}
+                                </p>
 
                                 <div className="space-y-4 mb-8">
                                     <h4 className="text-sm font-semibold text-slate-500 uppercase tracking-wider">Key Responsibilities & Features</h4>
                                     <ul className="space-y-2">
-                                        {selectedProject.fullDesc?.map((item, i) => (
+                                        {selectedProject.fullDesc.map((item, i) => (
                                             <li key={i} className="flex items-start gap-3 text-slate-300">
                                                 <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-violet-500 flex-shrink-0" />
                                                 <span className="leading-relaxed">{item}</span>
