@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-scroll';
 import { Menu, X, Code2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { profile } from '@/lib/portfolio';
 
 const Header = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -22,7 +23,6 @@ const Header = () => {
         { name: 'About', to: 'about' },
         { name: 'Experience', to: 'experience' },
         { name: 'Projects', to: 'projects' },
-        { name: 'Open Source', to: 'opensource' },
         { name: 'Education', to: 'education' },
         { name: 'Contact', to: 'contact' },
     ];
@@ -35,7 +35,7 @@ const Header = () => {
             <div className="container mx-auto px-4 md:px-8 flex justify-between items-center">
                 <div className="flex items-center gap-2 cursor-pointer" onClick={() => window.scrollTo(0, 0)} role="link" aria-label="Go to top of page">
                     <Code2 className="text-violet-500 w-8 h-8" />
-                    <span className="text-xl font-bold tracking-tight">Shashidhar<span className="text-violet-500">.</span></span>
+                    <span className="text-xl font-bold tracking-tight">{profile.shortName}<span className="text-violet-500">.</span></span>
                 </div>
 
                 {/* Desktop Nav */}

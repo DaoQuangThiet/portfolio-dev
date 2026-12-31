@@ -2,59 +2,46 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { personSchema, websiteSchema, projectsSchema } from "@/lib/jsonld";
+import { profile, SITE_URL } from "@/lib/portfolio";
 
 const inter = Inter({
-  subsets: ["latin"],
+  subsets: ["latin", "vietnamese"],
   display: "swap",
   preload: true,
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://shashidhar-portfolio.netlify.app"),
+  metadataBase: new URL(SITE_URL),
   referrer: 'origin-when-cross-origin',
 
   title: {
-    default: "Shashidhar Naik | Full Stack Developer — React, Node.js, Next.js",
-    template: "%s | Shashidhar Naik",
+    default: `${profile.name} | ${profile.role} — React, Next.js, TypeScript`,
+    template: `%s | ${profile.name}`,
   },
   description:
-    "Portfolio of Shashidhar Naik — Software Engineer II with 4+ years building scalable enterprise web apps. Expert in React, Next.js, Node.js, TypeScript, and MERN/MEVN stack. Open source contributor.",
+    `Portfolio of ${profile.name} — ${profile.role} with ${profile.years} years of experience building web applications with React.js, Next.js, and TypeScript.`,
 
   keywords: [
-    "Shashidhar Naik",
-    "Shashidhar Naik Portfolio",
-    "shashidhar developer",
-    "Software Engineer II",
-    "Full Stack Developer",
-    "Full Stack Developer Portfolio",
-    "Frontend Lead",
-    "JavaScript Engineer",
-    "JavaScript Developer",
-    "React Developer",
+    profile.name,
+    "Dao Quang Thiet",
+    "Dao Quang Thiet Portfolio",
+    "quangthietdev",
+    "Frontend Software Engineer",
+    "Frontend Developer",
     "React.js Developer",
     "Next.js Developer",
-    "Node.js Developer",
     "TypeScript Developer",
-    "MERN Stack Developer",
-    "MEVN Stack Developer",
-    "Vue.js Developer",
-    "Python Developer",
-    "Warehouse Management System Developer",
-    "Enterprise Web Application Developer",
-    "Open Source Developer",
-    "NPM Package Author",
-    "Software Engineer Bangalore",
-    "Web Developer India",
+    "JavaScript Developer",
+    "Frontend Developer Hanoi",
+    "Frontend Developer Vietnam",
     "Developer Portfolio",
-    "Web Application Portfolio",
-    "Software Engineer Portfolio India",
   ],
 
-  authors: [{ name: "Shashidhar Naik", url: "https://shashidhar-portfolio.netlify.app" }],
-  creator: "Shashidhar Naik",
-  publisher: "Shashidhar Naik",
+  authors: [{ name: profile.name, url: SITE_URL }],
+  creator: profile.name,
+  publisher: profile.name,
 
-  applicationName: "Shashidhar Naik Portfolio",
+  applicationName: `${profile.name} Portfolio`,
   category: "technology",
   classification: "Software Engineer Portfolio",
 
@@ -83,18 +70,18 @@ export const metadata: Metadata = {
   // ── Open Graph ────────────────────────────────────────────────────────────
   openGraph: {
     type: "website",
-    title: "Shashidhar Naik | Full Stack Developer Portfolio",
+    title: `${profile.name} | ${profile.role} Portfolio`,
     description:
-      "Software Engineer II with 4+ years of experience. React, Next.js, Node.js, TypeScript. Frontend Lead for enterprise Warehouse Management System. Open source contributor.",
-    url: "https://shashidhar-portfolio.netlify.app",
-    siteName: "Shashidhar Naik Portfolio",
+      `${profile.role} with ${profile.years} years of experience in React.js, Next.js, and TypeScript, currently building an AI-powered freelancer marketplace.`,
+    url: SITE_URL,
+    siteName: `${profile.name} Portfolio`,
     locale: "en_US",
     images: [
       {
         url: "/portfolio_hero_section.png",
         width: 1200,
         height: 630,
-        alt: "Shashidhar Naik — Full Stack Developer Portfolio Preview",
+        alt: `${profile.name} — ${profile.role} Portfolio Preview`,
         type: "image/png",
       },
     ],
@@ -103,13 +90,13 @@ export const metadata: Metadata = {
   // ── Twitter Card ──────────────────────────────────────────────────────────
   twitter: {
     card: "summary_large_image",
-    title: "Shashidhar Naik | Full Stack Developer — React, Node.js, Next.js",
+    title: `${profile.name} | ${profile.role} — React, Next.js, TypeScript`,
     description:
-      "Software Engineer II specializing in scalable enterprise web apps. Expert in MERN/MEVN stack and open source tools.",
+      `${profile.role} specializing in React.js, Next.js, and TypeScript.`,
     images: [
       {
         url: "/portfolio_hero_section.png",
-        alt: "Shashidhar Naik Portfolio Preview",
+        alt: `${profile.name} Portfolio Preview`,
       },
     ],
   },

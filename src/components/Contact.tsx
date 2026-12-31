@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Mail, MapPin, Phone } from 'lucide-react';
+import { profile } from '@/lib/portfolio';
 
 const Contact = () => {
     return (
@@ -33,8 +34,8 @@ const Contact = () => {
                             <Mail className="w-8 h-8" />
                         </div>
                         <h3 className="text-lg font-semibold text-slate-200 mb-2">Email</h3>
-                        <a href="mailto:shashidharnaik8@gmail.com" className="text-slate-400 hover:text-violet-400 transition-colors break-all">
-                            shashidharnaik8@gmail.com
+                        <a href={`mailto:${profile.email}`} className="text-sm text-slate-400 hover:text-violet-400 transition-colors break-all">
+                            {profile.email}
                         </a>
                     </div>
 
@@ -43,9 +44,9 @@ const Contact = () => {
                             <Phone className="w-8 h-8" />
                         </div>
                         <h3 className="text-lg font-semibold text-slate-200 mb-2">Phone</h3>
-                        <p className="text-slate-400">
-                            +91 9119437320
-                        </p>
+                        <a href={profile.phoneHref} className="text-slate-400 hover:text-violet-400 transition-colors">
+                            {profile.phone}
+                        </a>
                     </div>
 
                     <div className="bg-slate-800/40 p-8 rounded-2xl border border-slate-700/50 hover:border-violet-500/50 transition-all group flex flex-col items-center">
@@ -54,7 +55,7 @@ const Contact = () => {
                         </div>
                         <h3 className="text-lg font-semibold text-slate-200 mb-2">Location</h3>
                         <p className="text-slate-400">
-                            Bangalore, Karnataka- 560076
+                            {profile.location}
                         </p>
                     </div>
                 </motion.div>

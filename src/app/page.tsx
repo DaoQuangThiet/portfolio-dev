@@ -7,7 +7,7 @@ import Education from '@/components/Education';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import PortfolioAssistant from '@/components/PortfolioAssistant';
-import OpenSource from '@/components/OpenSource';
+
 
 export default function Home() {
   return (
@@ -16,9 +16,8 @@ export default function Home() {
       <main aria-label="Portfolio Content">
         <Hero />
         <About />
-        {/* <Experience /> */}
+        <Experience />
         <Projects />
-        <OpenSource />
         <Education />
         <Contact />
       </main>
